@@ -53,7 +53,7 @@ func (a authDetector) Detect(files []string) []Evidence {
 			if strings.Contains(text,lib){
 				evidence=append(evidence, Evidence{
 					File: path,
-					Description: description + " (\" "+lib+"\")found in dependencies",
+					Description: description + ` ("` + lib + `") found in dependencies`,
 					Confidence: "high",
 					Category: "authentication",
 				})
