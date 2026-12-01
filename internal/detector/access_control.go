@@ -61,7 +61,7 @@ func (a accessControlDetector) Detect(files []string) []Evidence {
 						Line:        lineNum + 1,
 						Description: description + " (\"" + keyword + "\")",
 						Confidence:  "low",
-						Category:    "access-control",
+						Category:    "access_control",
 					})
 
 				}
