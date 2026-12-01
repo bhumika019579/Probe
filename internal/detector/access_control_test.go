@@ -7,14 +7,12 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-// acDesc builds the expected description for a keyword match.
-// The format mirrors access_control.go.
+
 func acDesc(keyword string) string {
 	return accessControlKeywords[keyword] + ` ("` + keyword + `")`
 }
 
-// acWant is the comparable subset of Evidence. File is just the base name,
-// because the full path is a random temp dir.
+
 type acWant struct {
 	File       string
 	Line       int
@@ -134,7 +132,6 @@ func TestAccessControlDetector_NoFiles(t *testing.T) {
 }
 
 func TestAccessControlDetector_UnreadableFile(t *testing.T) {
-	// right extension, but the file doesn't exist -> ReadFile errors -> skipped
 	got := accessControlDetector{}.Detect([]string{"does/not/exist/main.go"})
 	assert.Empty(t, got)
 }
