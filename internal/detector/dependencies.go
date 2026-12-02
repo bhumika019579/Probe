@@ -5,7 +5,6 @@ import "path/filepath"
 var lockFiles = map[string]string{
 	"go.sum":            "Go module checksums",
 	"package-lock.json": "npm lockfile",
-	 "package.json":    "Node.js",
 	"yarn.lock":         "Yarn lockfile",
 	"requirements.txt":  "Python pip requirements",
 	"poetry.lock":       "Python Poetry lockfile",
@@ -27,7 +26,7 @@ func (d dependenciesDetector) Detect(files []string) []Evidence {
 		if desc,found:=lockFiles[filename];found{
 			evidence = append(evidence, Evidence{
 				File: path,
-				Description: desc+"found dependencies are pinned",
+				Description: desc+" found, dependencies are pinned",
 				Confidence: "high",
 				Category: "dependencies",
 			})
