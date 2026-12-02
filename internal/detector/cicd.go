@@ -23,7 +23,8 @@ func (c cicdDetector) Detect(files []string) []Evidence {
 	var evidence []Evidence
 	for _, path := range files {
 		filename := filepath.Base(path)
-		if strings.Contains(path,".github/workflow/")&&(strings.HasSuffix(filename,".yml")||strings.HasSuffix(filename,".yaml")){
+		slashPath := filepath.ToSlash(path)
+		if strings.Contains(slashPath,".github/workflows/")&&(strings.HasSuffix(filename,".yml")||strings.HasSuffix(filename,".yaml")){
 			content,err:=os.ReadFile(path)
 			hasTestStep:=false
 			if err==nil&&strings.Contains(string(content),"test"){
@@ -47,7 +48,7 @@ func (c cicdDetector) Detect(files []string) []Evidence {
 		if cifiles[filename]{
 			evidence = append(evidence, Evidence{
 				File: path,
-				Description: filename+"Ci/Cd configuration found",
+				Description: filename + " CI/CD configuration found",
 				Confidence: "high",
 				Category: "cicd",
 			})
