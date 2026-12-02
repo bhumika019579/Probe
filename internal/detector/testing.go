@@ -26,7 +26,7 @@ func (t testingDetector) Detect(files []string) []Evidence {
 			strings.HasSuffix(filename, ".test.ts") ||
 			strings.HasSuffix(filename, ".spec.js") ||
 			strings.HasSuffix(filename, ".spec.ts") ||
-			strings.Contains(path, "src/test/java")
+			strings.Contains(filepath.ToSlash(path), "src/test/java")
 			if isTestFile{
 				testfiles=append(testfiles,path)
 			}
@@ -35,7 +35,7 @@ func (t testingDetector) Detect(files []string) []Evidence {
 	if len(testfiles)==0{
 		return evidence
 	}
-	desc:="found"+strconv.Itoa(len(testfiles))+"test file(s),e.g"+testfiles[0]
+	desc:="found "+strconv.Itoa(len(testfiles))+" test file(s), e.g. "+ testfiles[0]
 	evidence = append(evidence, Evidence{
 		File: testfiles[0],
 		Description: desc,
