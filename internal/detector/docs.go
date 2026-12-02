@@ -26,7 +26,7 @@ func (d docsDetector) Detect(files []string) []Evidence {
 		if desc,found:=docFiles[filename];found{
 			evidence = append(evidence, Evidence{
 				File: path,
-				Description: desc+"found",
+				Description: desc+" found",
 				Confidence: "high",
 				Category: "docs",
 			})
