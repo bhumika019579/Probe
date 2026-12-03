@@ -7,7 +7,7 @@ import (
 )
 
 func ToJson(r Report) ([]byte, error) {
-	data, err := json.MarshalIndent(r,"","")
+	data, err := json.MarshalIndent(r,""," ")
 	if err!=nil{
 		return nil, fmt.Errorf("marshaling report to json: %w", err)
 	}
